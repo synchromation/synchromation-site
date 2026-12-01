@@ -24,7 +24,7 @@ export default function ServicesClient() {
     },
     {
       title: "SwiftUI Development",
-      description: "Modern iOS interfaces using Apple&apos;s declarative UI framework",
+      description: "Modern iOS interfaces using Apple's declarative UI framework",
       features: [
         "SwiftUI & Combine integration",
         "Declarative UI development",

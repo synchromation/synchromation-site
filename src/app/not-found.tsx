@@ -25,24 +25,6 @@ export default function NotFound() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  const kittenMessages = [
-    "A curious kitten knocked over your page while chasing a Swift bug 🐱",
-    "This kitten tried to debug your URL but only found yarn balls 🧶",
-    "Meow! A playful kitten pounced on this page and hid it somewhere 😸",
-    "404: Even our coding kitten couldn't find this page in the litter box 📱",
-    "A sleepy kitten curled up on this page and it disappeared! 😴",
-    "This kitten was distracted by a red dot and lost your page 🔴"
-  ];
-
-  const [currentMessage, setCurrentMessage] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentMessage((prev) => (prev + 1) % kittenMessages.length);
-    }, 3500);
-    return () => clearInterval(interval);
-  }, [kittenMessages.length]);
-
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="max-w-2xl mx-auto text-center">
