@@ -8,11 +8,17 @@ import { motion } from 'framer-motion';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
+  email: z.email('Please enter a valid email address'),
   company: z.string().optional(),
-  projectType: z.enum(['ios', 'android', 'cross-platform', 'consultation', 'other']),
-  budget: z.enum(['10k-25k', '25k-50k', '50k-100k', '100k+']),
-  timeline: z.enum(['asap', '1-3-months', '3-6-months', '6-12-months', 'flexible']),
+  projectType: z.enum(
+    ['ios', 'android', 'cross-platform', 'consultation', 'other'],
+    'Please select a project type',
+  ),
+  budget: z.enum(['10k-25k', '25k-50k', '50k-100k', '100k+'], 'Please select a budget range'),
+  timeline: z.enum(
+    ['asap', '1-3-months', '3-6-months', '6-12-months', 'flexible'],
+    'Please select a timeline',
+  ),
   message: z.string().min(10, 'Message must be at least 10 characters'),
   consent: z.boolean().refine((val) => val === true, 'You must agree to the privacy policy'),
 });
