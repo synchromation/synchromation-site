@@ -93,7 +93,10 @@ export default function AboutClient() {
                 With deep expertise in Swift, SwiftUI, and modern iOS architectures, Nick has led engineering teams 
                 at companies like Wise (formerly TransferWise), where he spearheaded the transformation from legacy 
                 codebases to cutting-edge iOS solutions. He has also partnered with major brands including Bauer Media, 
-                creating bespoke applications for their radio stations. Currently, Nick is contributing his expertise 
+                creating bespoke applications for their radio stations.
+              </p>
+              <p>
+                Currently, Nick is contributing his expertise
                 as part of a team developing a leading mobile shopping application, while continuing to establish 
                 best practices for scalable, accessible applications.
               </p>
