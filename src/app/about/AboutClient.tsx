@@ -96,8 +96,8 @@ export default function AboutClient() {
                 creating bespoke applications for their radio stations.
               </p>
               <p>
-                Currently, Nick is contributing his expertise
-                as part of a team developing a leading mobile shopping application, while continuing to establish 
+                Currently, Nick is part of a team developing one of the top 5 shopping apps on the UK App Store,
+                used by more than 15 million people, while continuing to establish 
                 best practices for scalable, accessible applications.
               </p>
             </div>
