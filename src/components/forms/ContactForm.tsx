@@ -3,27 +3,10 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { motion } from 'framer-motion';
-
-const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.email('Please enter a valid email address'),
-  company: z.string().optional(),
-  projectType: z.enum(
-    ['ios', 'android', 'cross-platform', 'consultation', 'other'],
-    'Please select a project type',
-  ),
-  budget: z.enum(['10k-25k', '25k-50k', '50k-100k', '100k+'], 'Please select a budget range'),
-  timeline: z.enum(
-    ['asap', '1-3-months', '3-6-months', '6-12-months', 'flexible'],
-    'Please select a timeline',
-  ),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-  consent: z.boolean().refine((val) => val === true, 'You must agree to the privacy policy'),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+import { submitEnquiry } from '@/lib/api/contact';
+import { budgetLabels, contactSchema, projectTypeLabels, timelineLabels } from '@/lib/contact';
+import type { ContactFormData } from '@/lib/contact';
 
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -43,11 +26,7 @@ export default function ContactForm() {
     setSubmitStatus('idle');
 
     try {
-      // Here you would typically send the data to your API
-      // For now, we'll simulate a successful submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      console.log('Form submitted:', data);
+      await submitEnquiry(data);
       setSubmitStatus('success');
       reset();
     } catch (error) {
@@ -124,11 +103,11 @@ export default function ContactForm() {
             className="w-full px-4 py-3 border border-secondary rounded-lg focus:ring-2 focus:ring-accent focus:border-accent transition-colors duration-200"
           >
             <option value="">Select project type</option>
-            <option value="ios">iOS App</option>
-            <option value="android">Android App</option>
-            <option value="cross-platform">Cross-Platform App</option>
-            <option value="consultation">Consultation</option>
-            <option value="other">Other</option>
+            {Object.entries(projectTypeLabels).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
           {errors.projectType && (
             <p className="mt-1 text-sm text-red-500">{errors.projectType.message}</p>
@@ -145,10 +124,11 @@ export default function ContactForm() {
             className="w-full px-4 py-3 border border-secondary rounded-lg focus:ring-2 focus:ring-accent focus:border-accent transition-colors duration-200"
           >
             <option value="">Select budget range</option>
-            <option value="10k-25k">£10k - £25k</option>
-            <option value="25k-50k">£25k - £50k</option>
-            <option value="50k-100k">£50k - £100k</option>
-            <option value="100k+">£100k+</option>
+            {Object.entries(budgetLabels).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
           {errors.budget && (
             <p className="mt-1 text-sm text-red-500">{errors.budget.message}</p>
@@ -166,11 +146,11 @@ export default function ContactForm() {
           className="w-full px-4 py-3 border border-secondary rounded-lg focus:ring-2 focus:ring-accent focus:border-accent transition-colors duration-200"
         >
           <option value="">Select timeline</option>
-          <option value="asap">ASAP</option>
-          <option value="1-3-months">1-3 months</option>
-          <option value="3-6-months">3-6 months</option>
-          <option value="6-12-months">6-12 months</option>
-          <option value="flexible">Flexible</option>
+          {Object.entries(timelineLabels).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
         </select>
         {errors.timeline && (
           <p className="mt-1 text-sm text-red-500">{errors.timeline.message}</p>
@@ -191,6 +171,17 @@ export default function ContactForm() {
         {errors.message && (
           <p className="mt-1 text-sm text-red-500">{errors.message.message}</p>
         )}
+      </div>
+
+      <div className="absolute left-[-9999px]" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          {...register('website')}
+          type="text"
+          id="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
       <div className="flex items-start space-x-3">
