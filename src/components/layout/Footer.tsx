@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function Footer() {
   return (
     <footer className="bg-primary text-secondary">
@@ -33,6 +35,11 @@ export default function Footer() {
         
         <div className="border-t border-secondary/20 mt-12 pt-8 text-center text-muted">
           <p>&copy; {new Date().getFullYear()} Synchromation Limited. All rights reserved.</p>
+          <p className="mt-2">
+            <Link href="/privacy" className="hover:text-secondary transition-colors duration-200">
+              Privacy Policy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

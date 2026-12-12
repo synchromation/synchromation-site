@@ -193,7 +193,12 @@ export default function ContactForm() {
         />
         <label htmlFor="consent" className="text-sm text-foreground">
           I agree to the{' '}
-          <a href="/privacy" className="text-accent hover:text-accent/80 transition-colors duration-200">
+          <a
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:text-accent/80 transition-colors duration-200"
+          >
             privacy policy
           </a>{' '}
           and consent to Synchromation contacting me about this enquiry. *
