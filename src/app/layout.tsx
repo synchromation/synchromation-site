@@ -68,9 +68,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-site-verification-code', // You'll need to add this later
-  },
 };
 
 export default function RootLayout({
