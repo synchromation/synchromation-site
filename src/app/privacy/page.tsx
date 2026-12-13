@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 const CONTACT_EMAIL = 'hello@synchromation.com';
-const LAST_UPDATED = '11 December 2026';
+const LAST_UPDATED = '13 December 2026';
 const LINK_CLASS_NAME = 'text-accent hover:text-accent/80 transition-colors duration-200';
 
 export const metadata: Metadata = {
