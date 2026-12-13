@@ -49,7 +49,7 @@ export default function Privacy() {
           <div className="space-y-12">
             <PolicySection title="Who we are">
               <p>
-                Synchromation Limited (&ldquo;Synchromation&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is an
+                Synchromation Ltd (&ldquo;Synchromation&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is an
                 iOS development consultancy based in London, United Kingdom. We are the controller of
                 the personal information described in this policy.
               </p>

@@ -28,13 +28,13 @@ export default function Footer() {
             <div className="space-y-2 text-muted">
               <p>London, United Kingdom</p>
               <p>hello@synchromation.com</p>
-              <p>Company No. 07123456</p>
+              <p>Company No. 15133099</p>
             </div>
           </div>
         </div>
         
         <div className="border-t border-secondary/20 mt-12 pt-8 text-center text-muted">
-          <p>&copy; {new Date().getFullYear()} Synchromation Limited. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Synchromation Ltd. All rights reserved.</p>
           <p className="mt-2">
             <Link href="/privacy" className="hover:text-secondary transition-colors duration-200">
               Privacy Policy
