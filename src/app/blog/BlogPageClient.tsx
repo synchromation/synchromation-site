@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { BlogPost } from '@/lib/blog';
@@ -11,16 +11,10 @@ interface BlogPageClientProps {
 
 export default function BlogPageClient({ initialPosts }: BlogPageClientProps) {
   const [posts] = useState<BlogPost[]>(initialPosts);
-  const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>(initialPosts);
   const [selectedTag, setSelectedTag] = useState<string>('all');
 
-  useEffect(() => {
-    if (selectedTag === 'all') {
-      setFilteredPosts(posts);
-    } else {
-      setFilteredPosts(posts.filter(post => post.tags.includes(selectedTag)));
-    }
-  }, [selectedTag, posts]);
+  const filteredPosts =
+    selectedTag === 'all' ? posts : posts.filter(post => post.tags.includes(selectedTag));
 
   const allTags = Array.from(new Set(posts.flatMap(post => post.tags)));
 
