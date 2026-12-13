@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   description: "Professional iOS development consultancy specializing in iPhone and iPad applications. Expert Swift and SwiftUI development serving clients since 2009.",
   keywords: ["iOS development", "iPhone apps", "iPad apps", "Swift", "SwiftUI", "mobile app development", "UK consultancy", "London", "Nick Banks"],
-  authors: [{ name: "Nick Banks", url: "https://synchromation.com" }],
+  authors: [{ name: "Nick Banks", url: "https://www.synchromation.com" }],
   creator: "Nick Banks",
   publisher: "Synchromation",
   formatDetection: {
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://synchromation.com'),
+  metadataBase: new URL('https://www.synchromation.com'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'en_GB',
-    url: 'https://synchromation.com',
+    url: 'https://www.synchromation.com',
     title: 'Synchromation - iOS Development Consultancy',
     description: 'Professional iOS development consultancy specializing in iPhone and iPad applications. Expert Swift and SwiftUI development serving clients since 2009.',
     siteName: 'Synchromation',

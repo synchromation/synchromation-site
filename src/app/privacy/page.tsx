@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Privacy Policy | Synchromation',
     description:
       'How Synchromation collects, uses and protects personal information sent through this website.',
-    url: 'https://synchromation.com/privacy',
+    url: 'https://www.synchromation.com/privacy',
   },
   alternates: {
     canonical: '/privacy',

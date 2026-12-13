@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Contact Synchromation - iOS Development Consultation',
     description: 'Get in touch with Synchromation for your iOS development project. Swift response to all enquiries. Free consultation for iPhone and iPad app development.',
-    url: 'https://synchromation.com/contact',
+    url: 'https://www.synchromation.com/contact',
   },
   alternates: {
     canonical: '/contact',
