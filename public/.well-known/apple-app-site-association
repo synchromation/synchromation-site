@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["66736X7BEY.com.synchromation.RFID"],
+        "components": [
+          {
+            "/": "/tag/*",
+            "comment": "Links stored on NFC tags open the RFID app."
+          }
+        ]
+      }
+    ]
+  }
+}
